@@ -1,8 +1,66 @@
-import React from 'react';
-import { Mail, Phone, Github, Linkedin } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, Phone, Github, Linkedin, Send, CheckCircle, AlertCircle } from 'lucide-react';
 
 const ContactSection = ({ data }) => {
-  // Form removed as per request
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: ''
+  });
+  const [status, setStatus] = useState({ type: '', message: '' });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setStatus({ type: '', message: '' });
+
+    // Simulate form submission (frontend only)
+    setTimeout(() => {
+      // Mock validation
+      if (!formData.name || !formData.email || !formData.message) {
+        setStatus({
+          type: 'error',
+          message: 'Please fill in all required fields'
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email)) {
+        setStatus({
+          type: 'error',
+          message: 'Please enter a valid email address'
+        });
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Mock success
+      setStatus({
+        type: 'success',
+        message: 'Message sent successfully! I\'ll get back to you soon.'
+      });
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setIsSubmitting(false);
+
+      // Clear success message after 5 seconds
+      setTimeout(() => {
+        setStatus({ type: '', message: '' });
+      }, 5000);
+    }, 1500);
+  };
 
   return (
     <section id="contact" className="contact-section">
@@ -42,7 +100,7 @@ const ContactSection = ({ data }) => {
                   </div>
                 </a>
 
-                <a 
+                <a
                   href={`https://github.com/${data.github}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -55,7 +113,7 @@ const ContactSection = ({ data }) => {
                   </div>
                 </a>
 
-                <a 
+                <a
                   href={`https://linkedin.com/in/${data.linkedin}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -71,7 +129,103 @@ const ContactSection = ({ data }) => {
             </div>
           </div>
 
+          <div className="contact-form-wrapper fade-in">
+            <form onSubmit={handleSubmit} className="contact-form cyber-card">
+              <h3 className="form-title">Send Me a Message</h3>
 
+              {status.message && (
+                <div className={`status-message ${status.type}`}>
+                  {status.type === 'success' ? (
+                    <CheckCircle size={20} />
+                  ) : (
+                    <AlertCircle size={20} />
+                  )}
+                  <span>{status.message}</span>
+                </div>
+              )}
+
+              <div className="form-group">
+                <label htmlFor="name" className="form-label">
+                  Name <span className="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="form-input"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="email" className="form-label">
+                  Email <span className="required">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  className="form-input"
+                  placeholder="your.email@example.com"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="subject" className="form-label">
+                  Subject
+                </label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={handleChange}
+                  className="form-input"
+                  placeholder="What's this about?"
+                />
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="message" className="form-label">
+                  Message <span className="required">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="form-textarea"
+                  placeholder="Your message here..."
+                  rows="6"
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="submit-button cyber-button"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? (
+                  <>
+                    <span className="loading-spinner"></span>
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send size={18} />
+                    Send Message
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
         </div>
       </div>
 
@@ -138,14 +292,10 @@ const ContactSection = ({ data }) => {
         }
 
         .contact-content {
-          display: flex;
-          justify-content: center;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+          gap: 40px;
           margin-bottom: 60px;
-        }
-
-        .info-card {
-           max-width: 600px;
-           width: 100%;
         }
 
         .info-card,
