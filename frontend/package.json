@@ -52,7 +52,10 @@
     "tailwind-merge": "^3.2.0",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^1.1.2",
+<<<<<<< HEAD
     "yarn": "^1.22.22",
+=======
+>>>>>>> eee65008fe8cac3fbcd7e4bfb73662e91c4429fb
     "zod": "^3.24.4"
   },
   "scripts": {

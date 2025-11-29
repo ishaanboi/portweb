@@ -311,7 +311,6 @@ const HeroSection = ({ data }) => {
           padding: 20px;
         }
 
-
         @media (max-width: 768px) {
           .hero-section {
             padding: 80px 20px 40px;
@@ -331,7 +330,6 @@ const HeroSection = ({ data }) => {
             width: 100%;
             opacity: 0.3;
           }
-
         }
       `}</style>
     </section>
