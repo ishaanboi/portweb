@@ -141,10 +141,29 @@ const AnimatedBackground = () => {
     gsap.set(kbd.scale, heroState.scale);
     gsap.set(kbd.position, heroState.position);
 
-    // Section transitions
-    createSectionTimeline("#skills", "skills", "hero");
-    createSectionTimeline("#projects", "projects", "skills", "top 70%");
-    createSectionTimeline("#contact", "contact", "projects", "top 30%");
+    // Section transitions - DISABLED: keeping keyboard only on hero
+    // createSectionTimeline("#skills", "skills", "hero");
+    // createSectionTimeline("#projects", "projects", "skills", "top 70%");
+    // createSectionTimeline("#contact", "contact", "projects", "top 30%");
+
+    // Hide keyboard when scrolling past hero
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: "#skills",
+        start: "top 80%",
+        end: "top 50%",
+        scrub: true,
+        onEnter: () => {
+          setActiveSection("skills");
+          gsap.to(kbd.scale, { x: 0, y: 0, z: 0, duration: 0.5 });
+        },
+        onLeaveBack: () => {
+          setActiveSection("hero");
+          const heroState = getKeyboardState({ section: "hero", isMobile });
+          gsap.to(kbd.scale, { ...heroState.scale, duration: 0.5 });
+        },
+      },
+    });
   };
 
   const getBongoAnimation = () => {
@@ -312,7 +331,7 @@ const AnimatedBackground = () => {
       textMobileLight.visible = mLight;
     };
 
-    if (activeSection !== "skills") {
+    if (activeSection !== "hero") {
       setVisibility(false, false, false, false);
     } else if (theme === "dark") {
       isMobile
@@ -370,22 +389,22 @@ const AnimatedBackground = () => {
     }
 
     const manageAnimations = async () => {
-      // Reset text if not in skills
-      if (activeSection !== "skills") {
+      // Reset text if not in hero
+      if (activeSection !== "hero") {
         splineApp.setVariable("heading", "");
         splineApp.setVariable("desc", "");
       }
 
-      // Handle Rotate/Teardown Tweens
-      if (activeSection === "hero") {
-        rotateKeyboard?.restart();
-        teardownKeyboard?.pause();
-      } else if (activeSection === "contact") {
-        rotateKeyboard?.pause();
-      } else {
-        rotateKeyboard?.pause();
-        teardownKeyboard?.pause();
-      }
+      // Handle Rotate/Teardown Tweens - DISABLED: no rotation
+      // if (activeSection === "hero") {
+      //   rotateKeyboard?.restart();
+      //   teardownKeyboard?.pause();
+      // } else if (activeSection === "contact") {
+      //   rotateKeyboard?.pause();
+      // } else {
+      //   rotateKeyboard?.pause();
+      //   teardownKeyboard?.pause();
+      // }
 
       // Handle Bongo Cat
       if (activeSection === "projects") {

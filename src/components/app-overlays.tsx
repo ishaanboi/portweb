@@ -1,7 +1,7 @@
 "use client";
 
 import Particles from "@/components/Particles";
-import RemoteCursors from "@/components/realtime/remote-cursors";
+// import RemoteCursors from "@/components/realtime/remote-cursors"; // Removed
 import EasterEggs from "@/components/easter-eggs";
 import ElasticCursor from "@/components/ui/ElasticCursor";
 import RadialMenu from "@/components/radial-menu/index";
@@ -13,9 +13,9 @@ export default function AppOverlays() {
         className="fixed inset-0 -z-10 animate-fade-in"
         quantity={100}
       />
-      <RemoteCursors />
+      {/* <RemoteCursors /> Removed */}
       <EasterEggs />
-      <ElasticCursor />
+      {/* <ElasticCursor /> Removed */}
       <RadialMenu />
     </>
   );

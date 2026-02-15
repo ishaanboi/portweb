@@ -40,7 +40,11 @@ const Modall = ({ project }: { project: Project }) => {
             style={{ aspectRatio: "3/2" }}
           >
             <Image
-              className="absolute w-full h-full top-0 left-0 hover:scale-[1.05] transition-all"
+              className={cn(
+                "absolute w-full h-full top-0 left-0 hover:scale-[1.05] transition-all",
+                project.imageFit === "contain" ? "object-contain" : "object-cover"
+              )}
+              style={{ backgroundColor: project.imageBg || "black" }}
               src={project.src}
               alt={project.title}
               width={300}

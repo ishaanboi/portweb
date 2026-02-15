@@ -1,45 +1,42 @@
 const config = {
-  title: "Naresh Khatri | Full-Stack Developer",
+  title: "Ishaan Pant | Full Stack Developer",
   description: {
-    long: "Explore the portfolio of Naresh, a full-stack developer and creative technologist specializing in interactive web experiences, 3D animations, and innovative projects. Discover my latest work, including Coding Ducks, The Booking Desk, Ghostchat, and more. Let's build something amazing together!",
+    long: "Explore the portfolio of Ishaan Pant, a full-stack developer and AI enthusiast specializing in interactive web experiences, ML projects, and innovative solutions. Discover my projects including Solace AI and BioGuard. Let's build something amazing together!",
     short:
-      "Discover the portfolio of Naresh, a full-stack developer creating interactive web experiences and innovative projects.",
+      "Discover the portfolio of Ishaan Pant, a full-stack developer creating interactive web experiences and AI-powered solutions.",
   },
   keywords: [
-    "Naresh",
+    "Ishaan Pant",
     "portfolio",
     "full-stack developer",
-    "creative technologist",
+    "AI engineer",
     "web development",
-    "3D animations",
-    "interactive websites",
-    "Coding Ducks",
-    "The Booking Desk",
-    "Ghostchat",
-    "web design",
-    "GSAP",
+    "machine learning",
     "React",
     "Next.js",
-    "Spline",
-    "Framer Motion",
+    "Python",
+    "TensorFlow",
+    "MERN stack",
+    "BioGuard",
+    "Solace AI",
   ],
-  author: "Naresh Khatri",
-  email: "naresh.khatri2345@gmail.com",
-  site: "https://nareshkhatri.site",
+  author: "Ishaan Pant",
+  email: "i.ishaanpant21@gmail.com",
+  site: "https://ishaanpantportfolio.vercel.app",
 
   // for github stars button
-  githubUsername: "naresh-khatri",
-  githubRepo: "3d-portfolio",
+  githubUsername: "ishaanboi",
+  githubRepo: "portfolio",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },
   social: {
-    twitter: "https://x.com/nothotchaddi",
-    linkedin: "https://www.linkedin.com/in/naresh-khatri/",
-    instagram: "https://www.instagram.com/hotchaddi",
-    facebook: "https://www.facebook.com/HotChaddi/",
-    github: "https://github.com/Naresh-Khatri",
+    twitter: "",
+    linkedin: "https://www.linkedin.com/in/ishaanpant",
+    instagram: "",
+    facebook: "",
+    github: "https://github.com/ishaanboi",
   },
 };
 export { config };

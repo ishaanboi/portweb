@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Tiny5&display=swap');
+
+.chicky-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    perspective: 750px;
+    /* From SCSS perspective? No, .container perspective or .chicky? The SCSS commented perspective: 750px; but preserve-3d is key */
+}
+
+.chicky {
+    --rotate-x: -10deg;
+    --rotate-y: -15deg;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: full-body 500ms ease-out infinite;
+}
+
+.chicky .head,
+.chicky .feet {
+    position: absolute;
+    transform-style: preserve-3d;
+}
+
+.chicky .head {
+    transform: translateZ(-3.5rem);
+}
+
+.chicky .feet .foot-group {
+    transform-style: preserve-3d;
+    transform-origin: 0.5rem 0rem 0.5rem;
+}
+
+.chicky .feet .left.foot-group {
+    animation: left-leg 500ms ease-out infinite;
+}
+
+.chicky .feet .right.foot-group {
+    animation: right-leg 500ms ease-out infinite;
+}
+
+@keyframes full-body {
+
+    0%,
+    50%,
+    100% {
+        transform:
+            translate3d(0rem, -2rem, 0rem) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+    }
+
+    25%,
+    75% {
+        transform:
+            translate3d(0rem, -3rem, 0rem) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+    }
+}
+
+@keyframes left-leg {
+
+    0%,
+    50%,
+    100% {
+        transform: rotateX(0deg);
+    }
+
+    25% {
+        transform: rotateX(15deg);
+    }
+
+    75% {
+        transform: rotateX(-25deg);
+    }
+}
+
+@keyframes right-leg {
+
+    0%,
+    50%,
+    100% {
+        transform: rotateX(0deg);
+    }
+
+    25% {
+        transform: rotateX(-25deg);
+    }
+
+    75% {
+        transform: rotateX(15deg);
+    }
+}
+
+/* Cube Styles */
+.cube {
+    transform-style: preserve-3d;
+    position: absolute;
+}
+
+.cube .face {
+    position: absolute;
+    transform-style: preserve-3d;
+}
+
+/* Specific transforms are inline in component */
+.cube .top,
+.cube .bottom,
+.cube .left,
+.cube .right {
+    transform-origin: top left;
+}

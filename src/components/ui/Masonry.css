@@ -1,0 +1,6 @@
+/* Masonry.css */
+/* Most styling is done via Tailwind in the component, adding specific overrides here if needed */
+.item-wrapper {
+    will-change: transform, opacity;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
