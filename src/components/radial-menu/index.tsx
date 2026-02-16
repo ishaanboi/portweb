@@ -70,10 +70,10 @@ export default function RadialMenu() {
     }
   }, []);
 
-  const triggerConfetti = (x: number, y: number, item: MenuItem) => {
+  const triggerConfetti = useCallback((x: number, y: number, item: MenuItem) => {
     // 1. Trigger Locally using Page Coordinates
     fireConfetti(x, y, item.emoji);
-  };
+  }, [fireConfetti]);
 
   // Listen for remote confetti
   useEffect(() => {
@@ -185,7 +185,7 @@ export default function RadialMenu() {
       setActiveIndex(null);
     } else {
     }
-  }, [triggerConfetti]);
+  }, [triggerConfetti, socket]);
 
   const handleContextMenu = useCallback((e: MouseEvent) => {
     if (suppressMenuRef.current) {

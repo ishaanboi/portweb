@@ -307,6 +307,7 @@ const AnimatedBackground = () => {
       keycapAnimationsRef.current?.stop()
     }
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [splineApp, isMobile]);
 
   // Handle keyboard text visibility based on theme and section
@@ -349,7 +350,7 @@ const AnimatedBackground = () => {
     // console.log(selectedSkill)
     splineApp.setVariable("heading", selectedSkill.label);
     splineApp.setVariable("desc", selectedSkill.shortDescription);
-  }, [selectedSkill]);
+  }, [selectedSkill, splineApp]);
 
   // Handle rotation and teardown animations based on active section
   useEffect(() => {
@@ -442,7 +443,8 @@ const AnimatedBackground = () => {
 
     if (!splineApp || isLoading || keyboardRevealed) return;
     updateKeyboardTransform();
-  }, [splineApp, isLoading, activeSection]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [splineApp, isLoading, activeSection, keyboardRevealed]);
 
   return (
     <Suspense fallback={<div>Loading...</div>}>

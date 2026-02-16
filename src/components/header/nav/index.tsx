@@ -45,6 +45,7 @@ const Index: React.FC<IndexProps> = ({ setIsActive }) => {
         <Image
           src={links[selectedLink.index].thumbnail}
           isActive={selectedLink.isActive}
+          alt="Navigation Thumbnail"
         />
         {/* <p>{links[selectedLink.index].thumbnail}</p> */}
       </div>
