@@ -3,7 +3,7 @@ import { config } from "@/data/config";
 import { Resend } from "resend";
 import { z } from "zod";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resend = new Resend(process.env.RESEND_API_KEY || "dummy_key_for_build");
 
 const Email = z.object({
   fullName: z.string().min(2, "Full name is invalid!"),
@@ -34,11 +34,13 @@ export async function POST(req: Request) {
     });
 
     if (resendError) {
+      console.error("Resend Error:", resendError);
       return Response.json({ resendError }, { status: 500 });
     }
 
     return Response.json(resendData);
   } catch (error) {
+    console.error("Server Error:", error);
     return Response.json({ error }, { status: 500 });
   }
 }
