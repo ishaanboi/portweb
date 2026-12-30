@@ -1,41 +1,40 @@
 const config = {
   title: "Ishaan Pant | Full Stack Developer",
   description: {
-    long: "Explore the portfolio of Ishaan Pant, a full-stack developer and AI enthusiast specializing in interactive web experiences, ML projects, and innovative solutions. Discover my projects including Solace AI and BioGuard. Let's build something amazing together!",
+    long: "Explore the portfolio of Ishaan Pant, a full-stack developer building backend microservices, web and mobile apps, and AI-powered products. Discover my projects including BioGuard AI and Ryng. Let's build something amazing together!",
     short:
-      "Discover the portfolio of Ishaan Pant, a full-stack developer creating interactive web experiences and AI-powered solutions.",
+      "Discover the portfolio of Ishaan Pant, a full-stack developer building backend microservices, web and mobile apps, and AI-powered products.",
   },
   keywords: [
     "Ishaan Pant",
     "portfolio",
     "full-stack developer",
-    "AI engineer",
+    "backend developer",
     "web development",
-    "machine learning",
+    "microservices",
+    "Node.js",
+    "Express.js",
     "React",
     "Next.js",
-    "Python",
-    "TensorFlow",
+    "React Native",
+    "TypeScript",
     "MERN stack",
-    "BioGuard",
-    "Solace AI",
+    "BioGuard AI",
+    "Ryng",
   ],
   author: "Ishaan Pant",
   email: "i.ishaanpant21@gmail.com",
-  site: "https://ishaanpantportfolio.vercel.app",
+  site: "https://ishaanpant-portfolio.vercel.app",
 
-  // for github stars button
+  // set githubRepo to a public repo name to show the stars button in the header
   githubUsername: "ishaanboi",
-  githubRepo: "portfolio",
+  githubRepo: "portweb",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
   },
   social: {
-    twitter: "",
-    linkedin: "https://www.linkedin.com/in/ishaanpant",
-    instagram: "",
-    facebook: "",
+    linkedin: "https://www.linkedin.com/in/ishaan-pant-56327a251/",
     github: "https://github.com/ishaanboi",
   },
 };

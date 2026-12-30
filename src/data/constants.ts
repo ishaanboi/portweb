@@ -17,6 +17,9 @@ export enum SkillNames {
   DOCKER = "docker",
   VERCEL = "vercel",
   FIREBASE = "firebase",
+  POSTGRES = "postgres",
+  REDIS = "redis",
+  AZURE_DEVOPS = "azuredevops",
 }
 
 export type Skill = {
@@ -99,7 +102,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     label: "Express.js",
     shortDescription: "Fast, unopinionated web framework for Node! 🚂",
     color: "#fff",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+    icon: "/assets/icons/express.svg",
   },
   [SkillNames.MONGODB]: {
     id: 10,
@@ -165,6 +168,30 @@ export const SKILLS: Record<SkillNames, Skill> = {
     color: "#ffca28",
     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
   },
+  [SkillNames.POSTGRES]: {
+    id: 18,
+    name: "postgres",
+    label: "PostgreSQL",
+    shortDescription: "The relational workhorse, tuned schemas and all! 🐘",
+    color: "#336791",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+  },
+  [SkillNames.REDIS]: {
+    id: 19,
+    name: "redis",
+    label: "Redis",
+    shortDescription: "In-memory storage with sub-millisecond lookups! ⚡",
+    color: "#dc382d",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
+  },
+  [SkillNames.AZURE_DEVOPS]: {
+    id: 20,
+    name: "azuredevops",
+    label: "Azure DevOps",
+    shortDescription: "CI/CD pipelines that build, test and ship! 🔁",
+    color: "#0078d7",
+    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuredevops/azuredevops-original.svg",
+  },
 };
 
 export type Experience = {
@@ -180,41 +207,56 @@ export type Experience = {
 export const EXPERIENCE: Experience[] = [
   {
     id: 1,
-    startDate: "Jun 2025",
-    endDate: "Jul 2025",
-    title: "Software Development Intern",
-    company: "Clear Trail Technologies",
+    startDate: "Jun 2026",
+    endDate: "Aug 2026",
+    title: "Backend Developer Intern",
+    company: "Deloitte",
     description: [
-      "Developed and maintained web applications using React.js and related technologies.",
-      "Collaborated with cross-functional teams to create high-quality products.",
-      "Implemented responsive design and ensured cross-browser compatibility.",
-      "Participated in code reviews and provided constructive feedback.",
+      "Developed Node.js/Express microservices powering end-to-end customer onboarding (account creation, KYC and document verification, and approval workflows), integrating React frontends with an internal ERP via REST APIs.",
+      "Moved session and JWT blacklist storage to Redis, enabling stateless horizontal scaling and sub-millisecond token revocation checks.",
+      "Built Azure DevOps CI/CD pipelines automating build, test, and deployment for onboarding microservices.",
+      "Optimized PostgreSQL schemas and queries for onboarding data, with schema-based input validation and structured logging across services.",
     ],
     skills: [
-      SkillNames.REACT,
-      SkillNames.TS,
       SkillNames.NODEJS,
-      SkillNames.TAILWIND,
+      SkillNames.EXPRESS,
+      SkillNames.REACT,
+      SkillNames.REDIS,
+      SkillNames.POSTGRES,
+      SkillNames.AZURE_DEVOPS,
     ],
   },
   {
     id: 2,
-    startDate: "Jan 2023",
-    endDate: "Jan 2025",
-    title: "Technical Lead",
-    company: "Glitch Esports Society",
+    startDate: "Jun 2025",
+    endDate: "Jul 2025",
+    title: "Full-Stack Intern",
+    company: "Clear Trail Technologies",
     description: [
-      "Led technical initiatives and managed development teams.",
-      "Organized esports events and managed technical infrastructure.",
-      "Mentored junior developers and conducted technical workshops.",
+      "Architected a MERN freelance marketplace end to end, implementing JWT authentication middleware, role-based access control (client/freelancer/admin), and resource-ownership guards to scope project and bid access by user.",
+      "Designed RESTful Express APIs using a layered controller–service architecture, with per-user rate limiting and centralized error handling for project posting, bidding, and milestone workflows.",
+      "Modeled MongoDB schemas with compound indexes for high-traffic query paths; established a feature-branch Git workflow with pull-request code reviews.",
     ],
     skills: [
-      SkillNames.JS,
+      SkillNames.MONGODB,
+      SkillNames.EXPRESS,
       SkillNames.REACT,
       SkillNames.NODEJS,
       SkillNames.GIT,
     ],
   },
+];
+
+export const EDUCATION = {
+  institution: "Manipal University Jaipur",
+  degree: "B.Tech in Computer and Communication Engineering",
+  startDate: "2023",
+  endDate: "2027",
+};
+
+export const ACHIEVEMENTS: string[] = [
+  "Finalist (Top 10 of 1,500 teams): Deloitte HackSplosion Nationwide Hackathon",
+  "Two-time hackathon winner: HackX (Best Project) and Randomize Fest 2.0",
 ];
 
 export const themeDisclaimers = {

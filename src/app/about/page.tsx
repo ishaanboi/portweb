@@ -1,45 +1,37 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { DiMongodb, DiNginx, DiNpm, DiPostgresql, DiVim } from "react-icons/di";
+import { DiMongodb, DiPostgresql } from "react-icons/di";
 import {
-  FaAws,
-  FaCss3,
-  FaDocker,
   FaEnvelope,
   FaGit,
   FaGithub,
-  FaHtml5,
   FaLinkedin,
-  FaLinux,
   FaNodeJs,
-  FaPhone,
   FaReact,
-  FaVuejs,
-  FaYarn,
 } from "react-icons/fa6";
 import {
   RiFirebaseFill,
-  RiJavascriptFill,
   RiNextjsFill,
   RiTailwindCssFill,
 } from "react-icons/ri";
 import {
+  SiAzuredevops,
+  SiCplusplus,
+  SiExpo,
   SiExpress,
+  SiFfmpeg,
+  SiGooglegemini,
   SiJavascript,
-  SiKubuntu,
-  SiPm2,
-  SiPrettier,
+  SiPostman,
+  SiPython,
+  SiRedis,
   SiTypescript,
-  SiVercel,
-  SiVscodium,
 } from "react-icons/si";
-import { VscCode } from "react-icons/vsc";
 
 // @ts-ignore
 import { Splide, SplideSlide } from "@splidejs/react-splide";
 import "@splidejs/react-splide/css";
-import { TbTerminal2 } from "react-icons/tb";
 
 const CONTACT_LINKS = [
   {
@@ -50,8 +42,8 @@ const CONTACT_LINKS = [
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/ishaanpant/",
-    content: "/ishaanpant",
+    href: "https://www.linkedin.com/in/ishaan-pant-56327a251/",
+    content: "/ishaan-pant",
     icon: <FaLinkedin height={"50px"} />,
   },
   {
@@ -65,160 +57,123 @@ const CONTACT_LINKS = [
 const TOOLS = [
   {
     name: "JavaScript",
-    content: "JavaScript is a high-level, interpreted programming language",
+    content: "JavaScript",
     icon: <SiJavascript size={"50px"} color={"#f0db4f"} />,
     color: "#f0db4f",
   },
   {
     name: "TypeScript",
-    content: "TypeScript is a superset of JavaScript that compiles to plain JS",
+    content: "TypeScript",
     icon: <SiTypescript size={"50px"} color={"#007acc"} />,
     color: "#007acc",
   },
   {
-    name: "HTML",
-    content: "Next.js is a React framework for production",
-    icon: <FaHtml5 size={"50px"} color="#e34c26" />,
-    color: "#e34c26",
-  },
-  {
-    name: "CSS",
-    content: "Next.js is a React framework for production",
-    icon: <FaCss3 size={"50px"} color="#563d7c" />,
-    color: "#563d7c",
-  },
-  {
     name: "Nodejs",
-    content: "Next.js is a React framework for production",
+    content: "Nodejs",
     icon: <FaNodeJs size={"50px"} color="#6cc24a" />,
     color: "#6cc24a",
   },
   {
     name: "React.js",
-    content: "Next.js is a React framework for production",
+    content: "React.js",
     icon: <FaReact size={"50px"} color="#61dafb" />,
     color: "#61dafb",
   },
   {
-    name: "Docker",
-    content: "Next.js is a React framework for production",
-    icon: <FaDocker size={"50px"} color="#2496ed" />,
-    color: "#2496ed",
-  },
-  {
-    name: "NginX",
-    content: "Next.js is a React framework for production",
-    icon: <DiNginx size={"50px"} color="#008000" />,
-    color: "#008000",
-  },
-  {
-    name: "Vue.js",
-    content: "Next.js is a React framework for production",
-    icon: <FaVuejs size={"50px"} color="#41b883" />,
-    color: "#41b883",
-  },
-  {
     name: "Express.js",
-    content: "Next.js is a React framework for production",
+    content: "Express.js",
     icon: <SiExpress size={"50px"} color="#fff" />,
     color: "#000000",
   },
   {
     name: "PostgreSQL",
-    content: "Next.js is a React framework for production",
+    content: "PostgreSQL",
     icon: <DiPostgresql size={"50px"} color="#336791" />,
     color: "#336791",
   },
   {
     name: "MongoDB",
-    content: "Next.js is a React framework for production",
+    content: "MongoDB",
     icon: <DiMongodb size={"50px"} color="#4db33d" />,
     color: "#4db33d",
   },
   {
     name: "Tailwind CSS",
-    content: "Next.js is a React framework for production",
+    content: "Tailwind CSS",
     icon: <RiTailwindCssFill size={"50px"} color="#06b6d4" />,
     color: "#06b6d4",
   },
   {
     name: "Firebase",
-    content: "Next.js is a React framework for production",
+    content: "Firebase",
     icon: <RiFirebaseFill size={"50px"} color="#FFCA28" />,
     color: "#FFCA28",
   },
   {
     name: "Git",
-    content: "Next.js is a React framework for production",
+    content: "Git",
     icon: <FaGit size={"50px"} color="#f05032" />,
     color: "#f05032",
   },
   {
     name: "GitHub",
-    content: "Next.js is a React framework for production",
+    content: "GitHub",
     icon: <FaGithub size={"50px"} color="#fff" />,
     color: "#000000",
   },
   {
-    name: "VS Code",
-    content: "Next.js is a React framework for production",
-    icon: <SiVscodium size={"50px"} color="#007acc" />,
-    color: "#007acc",
+    name: "Python",
+    content: "Python",
+    icon: <SiPython size={"50px"} color="#3776ab" />,
+    color: "#3776ab",
   },
   {
-    name: "VIM",
-    content: "Next.js is a React framework for production",
-    icon: <DiVim size={"50px"} color="#fff" />,
+    name: "C++",
+    content: "C++",
+    icon: <SiCplusplus size={"50px"} color="#00599C" />,
+    color: "#00599C",
+  },
+  {
+    name: "Redis",
+    content: "Redis",
+    icon: <SiRedis size={"50px"} color="#dc382d" />,
+    color: "#dc382d",
+  },
+  {
+    name: "Next.js",
+    content: "Next.js",
+    icon: <RiNextjsFill size={"50px"} color="#fff" />,
     color: "#000000",
   },
   {
-    name: "Prettier",
-    content: "Next.js is a React framework for production",
-    icon: <SiPrettier size={"50px"} color="#f7b93c" />,
-    color: "#f7b93c",
-  },
-  {
-    name: "NPM",
-    content: "Next.js is a React framework for production",
-    icon: <DiNpm size={"50px"} color="#CB3837" />,
-    color: "#CB3837",
-  },
-  {
-    name: "Yarn",
-    content: "Next.js is a React framework for production",
-    icon: <FaYarn size={"50px"} color="#2C8EBB" />,
-    color: "#2C8EBB",
-  },
-  {
-    name: "Vercel",
-    content: "Next.js is a React framework for production",
-    icon: <SiVercel size={"50px"} color="#fff" />,
+    name: "Expo",
+    content: "Expo",
+    icon: <SiExpo size={"50px"} color="#fff" />,
     color: "#000000",
   },
   {
-    name: "Linux",
-    content: "Next.js is a React framework for production",
-    icon: <FaLinux size={"50px"} color="#fff" />,
-    color: "#000000",
+    name: "Azure DevOps",
+    content: "Azure DevOps",
+    icon: <SiAzuredevops size={"50px"} color="#0078d7" />,
+    color: "#0078d7",
   },
   {
-    name: "Kubuntu",
-    content: "Next.js is a React framework for production",
-    // give me correct color for  kubuntu
-    icon: <SiKubuntu size={"50px"} color="#0077C4" />,
-    color: "#000000",
+    name: "Postman",
+    content: "Postman",
+    icon: <SiPostman size={"50px"} color="#ff6c37" />,
+    color: "#ff6c37",
   },
   {
-    name: "Terminal",
-    content: "Next.js is a React framework for production",
-    icon: <TbTerminal2 size={"50px"} color="#fff" />,
-    color: "#000000",
+    name: "FFmpeg",
+    content: "FFmpeg",
+    icon: <SiFfmpeg size={"50px"} color="#007808" />,
+    color: "#007808",
   },
   {
-    name: "AWS",
-    content: "Next.js is a React framework for production",
-    icon: <FaAws size={"50px"} color="#3f51b5" />,
-    color: "#000000",
+    name: "Google Gemini",
+    content: "Google Gemini",
+    icon: <SiGooglegemini size={"50px"} color="#8e75b2" />,
+    color: "#8e75b2",
   },
 ];
 
@@ -277,22 +232,24 @@ function Page() {
             </div>
           </div>
         </aside>
-        <main className="basis-3/4 w-[500px]">
+        <main className="basis-3/4 w-full lg:w-[500px]">
           <div
             className="p-10 border-[.5px] rounded-md border-zinc-600"
             style={{ backdropFilter: "blur(2px)" }}
           >
             <h1 className="text-3xl mb-10 lg:md-20">About me</h1>
             <p className="mb-10 text-roboto">
-              Hey there! I&apos;m Ishaan, a Fullstack developer passionate about
-              creating meaningful digital experiences. With expertise in Web
-              development and AI integration, I thrive on turning ideas into reality through coding
-              and design. My journey began with a fascination for technology and
-              a drive to make a positive impact.
+              Hey there! I&apos;m Ishaan, a full-stack developer studying
+              Computer and Communication Engineering at Manipal University
+              Jaipur. I recently interned as a Backend Developer at Deloitte,
+              building Node.js microservices for customer onboarding, and before
+              that as a Full-Stack Intern at Clear Trail Technologies, where I
+              built a MERN freelance marketplace end to end.
             </p>
             <p className="mb-10">
-              When I&apos;m not coding, you can find me exploring new AI models,
-              contributing to open source, or working on my next big project.
+              Outside of internships I build my own products, like BioGuard AI
+              and Ryng, and compete in hackathons. I was a finalist at the
+              Deloitte HackSplosion Nationwide Hackathon and have won two others.
             </p>
             <h1 className="text-3xl mb-10 lg:md-20">Stuff I use</h1>
             <div className="mb-5">
