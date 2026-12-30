@@ -1,74 +1,51 @@
-# 🚀 My Portfolio Website
+# Ishaan Pant | Portfolio
 
-Welcome to the repository for my personal portfolio website! This is where I showcase my skills, projects, and a bit of my personality through jaw-dropping 3D animations, slick interactions, and fluid motion. If you're into creative web design, you're in the right place.
+My personal portfolio, covering my experience, projects and tech stack, with an interactive 3D keyboard and scroll animations.
 
-![Portfolio Preview](https://github.com/Naresh-Khatri/Portfolio/blob/main/public/assets/projects-screenshots/portfolio/landing.png?raw=true)
+**Live site:** [ishaanpant-portfolio.vercel.app](https://ishaanpant-portfolio.vercel.app)
 
-## 🔥 Features
+![Portfolio preview](public/assets/nav-link-previews/landing.png)
 
-- **3D Animations**: Custom-made interactive keyboard using Spline with skills as keycaps that reveal titles and descriptions on hover.
-- **Slick Interactions**: Powered by GSAP and Framer Motion for smooth animations on scroll, hover, and element reveal.
-- **Space Theme**: Particles on a dark background to simulate a cosmic environment, making the experience out of this world.
-- **Responsive Design**: Fully responsive across all devices to ensure the best user experience.
-- **Innovative Web Design**: Combining creativity with functionality to push the boundaries of modern web design.
+## Features
 
-## 🛠️ Tech Stack
+- **3D keyboard**: an interactive Spline scene with skills as keycaps that show details on hover.
+- **Animations**: scroll, hover and reveal effects with GSAP and Framer Motion.
+- **Space theme**: a particle background with dark and light modes.
+- **Contact form**: validated with Zod and delivered by email through Resend.
+- **Responsive**: works on desktop and mobile.
 
-- **Frontend**: Next.js, React, Tailwind CSS, Shadcn, Aceternity UI
-- **Animations**: GSAP, Framer Motion, Spline Runtime
-- **Misc**: Resend, Socketio, Zod
+## Tech stack
 
-## 🚀 Getting Started
+- **Frontend**: Next.js 14, React, TypeScript, Tailwind CSS, shadcn/ui, Aceternity UI
+- **Animation**: GSAP, Framer Motion, Spline
+- **Other**: Resend, Zod
 
-### Prerequisites
+## Running locally
 
-- Node.js (v14+)
-- npm or yarn
+```bash
+git clone https://github.com/ishaanboi/portweb.git
+cd portweb
+npm install
+npm run dev
+```
 
-### Installation
+Then open [http://localhost:3000](http://localhost:3000).
 
-1. Clone the repository:
+To send email from the contact form, add a [Resend](https://resend.com) key to `.env.local`:
 
-    ```bash
-    git clone https://github.com/Naresh-Khatri/Portfolio.git
-    ```
+```bash
+RESEND_API_KEY=your_key
+```
 
-2. Navigate to the project directory:
+## Editing content
 
-    ```bash
-    cd Portfolio
-    ```
+| What | Where |
+| --- | --- |
+| Name, links, SEO | `src/data/config.ts` |
+| Experience, education, achievements | `src/data/constants.ts` |
+| Projects | `src/data/projects.tsx` |
+| Tech stack cards | `src/components/sections/skills.tsx` |
 
-3. Install dependencies:
+## Credits
 
-    ```bash
-    npm install
-    # or
-    yarn install
-    ```
-
-4. Run the development server:
-
-    ```bash
-    npm run dev
-    # or
-    yarn dev
-    ```
-
-5. Open [http://localhost:3000](http://localhost:3000) in your browser to see the magic!
-
-## 🚀 Deployment
-
-This site is deployed on Vercel. For your own deployment, follow these steps:
-
-1. Push your code to a GitHub repository.
-2. Connect your repository to Vercel.
-3. Vercel will handle the deployment process.
-
-## 🤝 Contributing
-
-If you'd like to contribute or suggest improvements, feel free to open an issue or submit a pull request. All contributions are welcome!
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
+Based on the open-source [portfolio template](https://github.com/Naresh-Khatri/Portfolio) by Naresh Khatri.
